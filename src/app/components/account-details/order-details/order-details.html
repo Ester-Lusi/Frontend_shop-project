@@ -1,0 +1,53 @@
+<div class="order-wrapper">
+  <button class="back-btn" (click)="goBack()">← Back to Orders</button>
+  
+  <div class="order-card">
+    
+    <div class="order-header">
+      <div>
+        <div class="eyebrow">Order</div>
+        <h2>#{{ order?.id }}</h2>
+      </div>
+
+      <div class="status" [class]="order?.status || 'created'">
+        {{ order?.status || 'created' }}
+      </div>
+    </div>
+
+    <div class="meta">
+      <div>
+        <span class="label">Date:</span>
+        {{ order?.orderDate | date:'MMM d, y' }}
+      </div>
+      <div>
+        <span class="label">Total:</span>
+        {{ order?.orderSum | currency }}
+      </div>
+      <div>
+        <span class="label">Items:</span>
+        {{ ordrsItems?.length }}
+      </div>
+    </div>
+
+    <div class="items-grid">
+      @if (ordrsItems && ordrsItems.length > 0) {
+        @for (o of ordrsItems; track $index) {
+          <div class="item-card">
+            <img [src]="o.productImageUrl || placeholder" [alt]="o.productName" />
+            <div class="item-info">
+              <div class="item-name">{{ o.productName }}</div>
+              <div>{{ o.productPrice | currency }}</div>
+              <div>Quantity: {{ o.quantity }}</div>
+              <div class="item-total">
+                {{ o.quantity * o.productPrice | currency }}
+              </div>
+            </div>
+          </div>
+        }
+      } @else {
+        <div class="empty-state">No items in this order</div>
+      }
+    </div>
+
+  </div>
+</div>

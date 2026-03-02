@@ -1,0 +1,58 @@
+<div class="form-shell">
+
+    <p class="helper">Fill the details to add a product to your catalog.</p>
+
+
+  <form [formGroup]="frmProduct" class="stack">
+    <div class="field">
+      <label for="name">Name</label>
+      <input pInputText id="name" autocomplete="off" formControlName="name" />
+    </div>
+
+    <div class="field">
+      <label for="price">Price</label>
+      <input pInputText id="price" type="number" step="0.1" min="0" formControlName="price" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label for="category">Category</label>
+      <p-select [options]="categories" formControlName="category"  placeholder="Select a category" class="w-full" />
+    </div>
+    <div class="field">
+      <label for="description">Description</label>
+      <input pInputText id="description" autocomplete="off" formControlName="description" />
+    </div>
+
+   
+      <label>Upload Image</label>
+
+<p-fileUpload
+  #fu
+  mode="basic"
+  [auto]="true"
+  chooseLabel="Change Image"
+  [showUploadButton]="false"
+  [showCancelButton]="false"
+  accept="image/*"
+  (onSelect)="onFileSelected($event)">
+</p-fileUpload>
+@if (previewUrl) {
+  <img [src]="previewUrl" class="product-preview">
+}
+<div class="field">
+  <label>Availability</label>
+
+  <p-toggleButton
+      formControlName="isAvailable"
+      onLabel="Available"
+      offLabel="Out of stock"
+      offIcon="pi pi-times">
+  </p-toggleButton>
+
+</div>
+    <div class="actions">
+      <p-button label="Cancel" severity="secondary" (click)="hide()" />
+      <p-button label="Add product" (click)="saveProduct()" [disabled]="frmProduct.invalid"/>
+    </div>
+  </form>
+</div>

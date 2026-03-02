@@ -1,0 +1,163 @@
+/* ===== PAGE BACKGROUND ===== */
+.products-page-container {
+  min-height: 100vh;
+  padding: 2rem;
+
+  background: linear-gradient(
+    180deg,
+    #e6f3f9 0%,
+    #d7ecf7 40%,
+    #cfe7f4 100%
+  );
+  display: flex;
+  flex-direction: row;
+  gap: 5vw;
+}
+/* ===== FILTER AREA ===== */
+.filters-container {
+  border-radius: 20px;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  width: 20vw;
+      position: sticky;
+top: 1500px;
+  z-index: 800;
+}
+
+/* ===== GRID ===== */
+.all-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+  width: 70vw;
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card-primeng {
+  border-radius: 24px !important;
+  overflow: hidden;
+  border: none !important;
+  transition: all 0.25s ease;
+  background: white;
+  box-shadow: 0 10px 25px rgba(13, 110, 253, 0.08);
+  height: fit-content;
+}
+
+.product-card-primeng:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 18px 35px rgba(13,110,253,0.18);
+}
+
+/* ===== IMAGE ===== */
+.product-image-container {
+  background: linear-gradient(
+    180deg,
+    #EAF7FD,
+    #FFFFFF
+  );
+  padding: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.product-image-full {
+  max-height: 180px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.product-card-primeng:hover .product-image-full {
+  transform: scale(1.08);
+}
+
+/* ===== FOOTER ===== */
+.product-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+ 
+}
+:host ::ng-deep .p-button.btn{
+ width: 100%;
+}
+.product-name-footer {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #0B6FA4;
+  text-align: center;
+}
+
+.product-price-footer {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #1DA1D8;
+}
+
+/* ===== PLAYMOBIL BUTTON STYLE ===== */
+.btn.deep {
+  width: 100%;
+  border-radius: 999px !important;
+  background: #1DA1D8 !important;
+  border: none !important;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn.deep:hover {
+  background: #0B6FA4 !important;
+  transform: translateY(-2px);
+}
+
+/* ===== STATES ===== */
+.loading-state,
+.error-state,
+.no-products {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+.product-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0 0.8rem 1rem;
+}
+
+
+.btn.full {
+  width: 300px
+}
+
+
+.btn.deep {
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #1DA1D8, #0B6FA4) !important;
+  border: none !important;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.btn.deep:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(11,111,164,0.35);
+}
+
+
+.btn.outline {
+  border-radius: 999px !important;
+  background: white !important;
+  color: #0B6FA4 !important;
+  border: 2px solid #1DA1D8 !important;
+  font-weight: 600;
+}
+
+.btn.outline:hover {
+  background: #eaf7fd !important;
+}
